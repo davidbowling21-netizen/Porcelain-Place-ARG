@@ -15,7 +15,7 @@ then more puzzles reveal where to find it (the "where"). Gift details and locati
 
 ## Files
 - `style.css`, `site.js`: shared styling and answer-check logic.
-- `item-48213.html`, `item-51907.html`: entry pages, "delisted" dead ends with a "What were you looking for?" box.
+- `home-48213.html`, `home-51907.html`: entry pages, "delisted" dead ends with a "What were you looking for?" box.
 - `stage2-a.html`, `stage2-b.html`: PLACEHOLDERS for the next puzzles.
 - `unsub.html`: joke unsubscribe page (linked from email footers; a good spot for a hidden clue).
 - `_dev/`: owner-only material (notes with answers, hash helper, email HTML). Underscore folders are not published by Jekyll on Pages, but the repo is public anyway.

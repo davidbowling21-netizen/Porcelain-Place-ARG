@@ -8,7 +8,7 @@ Friend A is Annie (ableithead@gmail.com); Friend B is Caitlyn (caitlynmendik@gma
 
 ---
 
-## Email 1: Friend A → `item-48213.html` (Love Seat)
+## Email 1: Friend A → `home-48213.html` (Love Seat)
 
 **From:** Porcelain Place Deals
 **Subject:** Seats two. No third wheels. (Item #48213)
@@ -29,7 +29,7 @@ Friend A is Annie (ableithead@gmail.com); Friend B is Caitlyn (caitlynmendik@gma
 >
 > Bidding closes soon. **Don't flush this opportunity!**
 >
-> [View listing](https://davidbowling21-netizen.github.io/Porcelain-Place-ARG/item-48213.html)
+> [View listing](https://davidbowling21-netizen.github.io/Porcelain-Place-ARG/home-48213.html)
 >
 > Porcelain Place: Thrones. People. Use.
 > *P.S. Our listings, like our best stories, begin at the beginning.*
@@ -39,7 +39,7 @@ The photo, subject, and P.S. all nudge toward it. Keep each line on its own line
 
 ---
 
-## Email 2: Friend B → `item-51907.html` (The Gossip)
+## Email 2: Friend B → `home-51907.html` (The Gossip)
 
 **From:** Porcelain Place Deals
 **Subject:** Tell Him Everything: Girls Offer Secrets, Sometimes In Passing (Item #51907)
@@ -53,7 +53,7 @@ The photo, subject, and P.S. all nudge toward it. Keep each line on its own line
 >
 > Serious inquiries only. Please keep this between us.
 >
-> [See the listing](https://davidbowling21-netizen.github.io/Porcelain-Place-ARG/item-51907.html)
+> [See the listing](https://davidbowling21-netizen.github.io/Porcelain-Place-ARG/home-51907.html)
 >
 > Porcelain Place: Thrones. People. Use.
 > *P.S. Some secrets are in the headline. Read it carefully.*

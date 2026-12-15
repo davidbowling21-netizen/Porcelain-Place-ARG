@@ -2,8 +2,8 @@
 
 | Friend | Landing page | Accepted answers | Next page | Email clue |
 |---|---|---|---|---|
-| A | item-48213.html | The_Love_Seat.jpg / "love seat" / "loveseat" | stage2-a.html (placeholder) | Acrostic: first letters of 8 description lines spell LOVESEAT |
-| B | item-51907.html | The_Gossip.jpg / "gossip" | stage2-b.html (placeholder) | Subject acrostic: Tell Him Everything: Girls Offer Secrets, Sometimes In Passing = THEGOSSIP |
+| A | home-48213.html | The_Love_Seat.jpg / "love seat" / "loveseat" | stage2-a.html (placeholder) | Acrostic: first letters of 8 description lines spell LOVESEAT |
+| B | home-51907.html | The_Gossip.jpg / "gossip" | stage2-b.html (placeholder) | Subject acrostic: Tell Him Everything: Girls Offer Secrets, Sometimes In Passing = THEGOSSIP |
 
 Hash helper: open `_dev/hash.html` in a browser, type an answer, copy the output into `data-hash` (comma-separate multiple accepted answers).
 
@@ -25,3 +25,6 @@ Field 4 on both product pages: "Final Movement #" = SWIRL73 (pun: bowel movement
 Product page form now has 3 fields: item number, matching buyer's Potty Pass # (the verification code), Final Movement # (seller username field and the cert # row were removed).
 Flow: product page note says buyers must verify each other -> they go `home` (index.html) -> "Verify my account" (verify.html, "Get my Potty Pass") -> enter their own item number -> get their own code (Annie 48213 -> SITTINGPRETTY2, Caitlyn 51907 -> GOSSIPFLUSH43, stored base64 in verify.html) -> share with each other -> each types the OTHER's code into the form.
 Hovering/tapping "matched pair" on a product page pops up the other friend's image. "Messages from unverified accounts are discarded." blinks.
+
+## Revision: unique Final Movement # per friend
+Annie (48213) = SWIRL73; Caitlyn (51907) = PASSTHEPAPER2 (each form accepts only its own). unsub.html shows the code for the friend identified by `?u=<item number>` in the email's unsubscribe / "Learn more" links (fallback: the home page remembered in localStorage). With neither, no code is shown. Codes are base64 in unsub.html; hashes in stage2 f4.

@@ -24,3 +24,10 @@ function cfCheck(){
 function cfSend(){if(document.getElementById('csend').disabled)return false;
  document.getElementById('cmsg').innerHTML='<b style="color:#080">Message sent! Redirecting to security check...</b>';
  setTimeout(function(){location.href=document.body.getAttribute('data-next')},1200);return false}
+
+/* Remember what was typed in the search box (#ans) so it survives navigation. */
+(function(){
+ function init(){var el=document.getElementById('ans');if(!el)return;
+  try{var v=localStorage.getItem('ppAns');if(v)el.value=v}catch(e){}
+  el.addEventListener('input',function(){try{localStorage.setItem('ppAns',el.value)}catch(e){}})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
