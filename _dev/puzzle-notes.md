@@ -46,3 +46,7 @@ Elimination clues (teamwork step 2): Annie's note rules out the tub bathroom ("n
 Update: Gallery photos replaced with the newer set (original unprocessed JPGs, no 90s filter). #4402 = bathtub bathroom (floral curtain, decoy), #4417 = half bath with floral wallpaper (REAL, assumed), #4431 = shower bathroom with window (decoy). Clues unchanged (Annie: no tubs; Caitlyn: no windows) and still isolate #4417.
 
 Confirmation pages now show the original email item photo (Annie: Love Seat, Caitlyn: Gossip), use the wordle word as the "Confirmation code" (TUSHY / BIDET), and the Gallery-unlocked message is a Windows 95 style dialog.
+
+## Gallery expanded to 10 photos (current clue logic)
+Boards: #4412 living room, #4428 laundry, #4431 shower bath (window), #4423 office/futon room, #4417 half bath (REAL, `real:true`), #4447 kitchen, #4402 tub bath, #4436 pantry, #4441 couch room, #4409 dining room. Images img/p1-p10.jpg (originals). Solving the real board auto-solves all others (staggered); on reload, if real is already solved, all show solved.
+Clues (reworded to be clearer, with a "compare notes" nudge): Annie (confirm-a) = no windows + no tubs -> {half bath, laundry, pantry, couch room}. Caitlyn (confirm-b) = has its own sink -> {tub bath, half bath, shower bath, kitchen}. Intersection = half bath only. Neither alone leaves fewer than 4 candidates.
