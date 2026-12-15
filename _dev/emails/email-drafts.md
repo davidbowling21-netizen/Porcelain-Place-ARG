@@ -56,7 +56,7 @@ The photo, subject, and P.S. all nudge toward it. Keep each line on its own line
 > [See the listing](https://davidbowling21-netizen.github.io/Porcelain-Place-ARG/home-51907.html)
 >
 > Porcelain Place: Thrones. People. Use.
-> *P.S. Some secrets are in the headline. Read it carefully.*
+> *P.S. Some secrets begin in the headline.*
 
 **Hidden clue:** the first letters of the subject's words spell **T-H-E-G-O-S-S-I-P**.
 The "Gossip" photo supports it, and the P.S. points at the subject line.

@@ -27,9 +27,9 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
 
 /* Remember what was typed in the search box (#ans) so it survives navigation. */
 (function(){
- function init(){var el=document.getElementById('ans');if(!el)return;
-  try{var v=localStorage.getItem('ppAns');if(v)el.value=v}catch(e){}
-  el.addEventListener('input',function(){try{localStorage.setItem('ppAns',el.value)}catch(e){}})}
+ function init(){var el=document.getElementById('ans');if(!el)return;var K='ppAns:'+location.pathname.split('/').pop();
+  try{var v=localStorage.getItem(K);if(v)el.value=v}catch(e){}
+  el.addEventListener('input',function(){try{localStorage.setItem(K,el.value)}catch(e){}})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
 /* Easter egg: clicking the "Apply now! Porcelain Place Visa" ad opens a scammy popup that does nothing. */
