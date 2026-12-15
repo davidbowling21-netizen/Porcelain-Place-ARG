@@ -34,3 +34,15 @@ Shared logic in wordle.js; the word is base64 in `<body data-w>`. 6 guesses, no 
 
 ## Help page (help.html) and scam popup
 Nav "Help" -> help.html: 5 FAQ topics, 3 tiered hints each, each revealed instantly on click; unlocked hints persist in localStorage (`ppHelp`). Edit the `Q` array in help.html to change hints. Clicking any "Apply now! Porcelain Place Visa" ad (home pages, index) opens the scam popup (site.js); the claim button only shakes the box.
+
+## Phase 2 (in progress): Gallery
+"Now you can search in the Gallery!" (cool features, home pages + index) -> gallery.html. Lock screen asks for the item name: "tushy bidet" or "bidet tushy" (both friends' wordle words). Unlock remembered in localStorage (`ppGal`). Gallery grid: 12 pixelated 16-color crops of David's bathroom photo (img/g/01-12.gif: soap, faucet, TP holder, flush lever, door lever, cabinet knobs, toilet, floor tile, light switch, mirror, door hinge, sink). Final 90s-ified full photo draft: _dev/phase2/bathroom-90s.gif (not linked yet). Still to design: the in-between puzzle and the "combine halves" teamwork step before the final image.
+
+## Phase 2 final design
+Wordle win -> "This webpage will redirect in 12 seconds" -> confirm-a.html (Annie, TUSHY) / confirm-b.html (Caitlyn, BIDET): order confirmation with a seller's note clue, "You've unlocked the Gallery!" and a Return to home button. Gallery (gallery.html) still needs the typed phrase "tushy bidet" (either order) = teamwork step 1.
+Gallery shows 3 corrupted 3x4 tile-swap photos (img/p1-p3.jpg, original unprocessed photos): #4402 = bathtub bathroom (decoy), #4417 = half bath (REAL location, hardcoded `real:true` in gallery.html), #4431 = walk-in shower bathroom with window (decoy). All solvable; progress saved in localStorage (ppP<id>).
+Elimination clues (teamwork step 2): Annie's note rules out the tub bathroom ("no baths, no tubs"); Caitlyn's rules out the window bathroom ("never had a view... no windows"). Both together leave only #4417. Final message on solve: "Photo restored! LOCATION FOUND. Go here together." (placeholder, edit `ok` in gallery.html). Help topic 6 covers this.
+
+Update: Gallery photos replaced with the newer set (original unprocessed JPGs, no 90s filter). #4402 = bathtub bathroom (floral curtain, decoy), #4417 = half bath with floral wallpaper (REAL, assumed), #4431 = shower bathroom with window (decoy). Clues unchanged (Annie: no tubs; Caitlyn: no windows) and still isolate #4417.
+
+Confirmation pages now show the original email item photo (Annie: Love Seat, Caitlyn: Gossip), use the wordle word as the "Confirmation code" (TUSHY / BIDET), and the Gallery-unlocked message is a Windows 95 style dialog.

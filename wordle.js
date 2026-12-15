@@ -1,6 +1,6 @@
 /* Captcha-style 5-letter word game. Word is in body[data-w] (base64). No dictionary: any 5 letters accepted. */
 (function(){
-var W=atob(document.body.getAttribute('data-w')).toUpperCase(),KEY='ppW'+W,rows=[],cur='',won=false,lost=false;
+var NEXT=document.body.getAttribute('data-next'),fresh=false,cd=null,W=atob(document.body.getAttribute('data-w')).toUpperCase(),KEY='ppW'+W,rows=[],cur='',won=false,lost=false;
 try{rows=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 var g=document.getElementById('grid'),kb=document.getElementById('kb'),msg=document.getElementById('wmsg'),st={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
@@ -17,13 +17,13 @@ function render(){var t=g.getElementsByClassName('t'),i,j,s,w;st={};
    if(s){var o={a:0,p:1,c:2};if(st[w[j]]===undefined||o[s[j]]>o[st[w[j]]])st[w[j]]=s[j]}}}
  var ks=kb.getElementsByClassName('k'),n;for(n=0;n<ks.length;n++){var ch=ks[n].getAttribute('data-k');ks[n].className='k'+(ch=='>'||ch=='<'?' w':'')+(st[ch]?' '+st[ch]:'')}
  won=rows.length>0&&rows[rows.length-1]==W;lost=!won&&rows.length>=6;
- if(won){msg.innerHTML='<div class="ok"><b>Verification complete.</b><br>Thank you, human.<br><br>Your code word:<br><span class="code">'+W+'</span></div>'}
+ if(won){msg.innerHTML='<div class="ok"><b>Verification complete.</b><br>Thank you, human.<br><br>Your code word:<br><span class="code">'+W+'</span><br><br>'+(fresh&&NEXT?'This webpage will redirect in <b id="cd">12</b> seconds...':'<a href="'+NEXT+'">Continue to your order confirmation</a>')+'</div>';if(fresh&&NEXT&&!cd){var n=12;cd=setInterval(function(){n--;var e=document.getElementById('cd');if(e)e.textContent=n;if(n<=0){clearInterval(cd);location.href=NEXT}},1000)}}
  else if(lost){msg.innerHTML='<div class="bad"><b>Verification failed.</b> Please try again.<br><button type="button" id="retry">Try again</button></div>';document.getElementById('retry').onclick=function(){rows=[];cur='';save();render()}}
  else msg.innerHTML='';
  jitter()}
 function press(k){if(won||lost)return;
  if(k=='<'){cur=cur.slice(0,-1)}
- else if(k=='>'){if(cur.length<5){msg.innerHTML='<span style="color:#c00">Please enter all 5 characters.</span>';return}rows.push(cur);cur='';save()}
+ else if(k=='>'){if(cur.length<5){msg.innerHTML='<span style="color:#c00">Please enter all 5 characters.</span>';return}if(cur==W)fresh=true;rows.push(cur);cur='';save()}
  else if(cur.length<5)cur+=k;
  render()}
 document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
