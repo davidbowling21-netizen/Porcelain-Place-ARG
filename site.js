@@ -31,3 +31,39 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
   try{var v=localStorage.getItem('ppAns');if(v)el.value=v}catch(e){}
   el.addEventListener('input',function(){try{localStorage.setItem('ppAns',el.value)}catch(e){}})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+
+/* Easter egg: clicking the "Apply now! Porcelain Place Visa" ad opens a scammy popup that does nothing. */
+(function(){
+ function mk(){
+  if(document.getElementById('scam'))return;
+  var st=document.createElement('style');
+  st.textContent='#scam{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}'+
+  '#scam .box{background:#ff0;border:5px ridge #f0f;max-width:340px;width:100%;max-height:96%;overflow:auto;text-align:center;font-family:Arial,sans-serif;padding:8px;box-sizing:border-box}'+
+  '#scam .x{float:right;background:#c00;color:#fff;border:2px outset #f66;font:bold 14px Arial;padding:0 7px;cursor:pointer}'+
+  '#scam h2{margin:4px 0;font:bold 26px Impact,Arial Black,Arial,sans-serif;color:#e00;text-transform:uppercase;animation:scf .5s steps(1,end) infinite}'+
+  '@keyframes scf{50%{color:#00f;background:#0f0}}'+
+  '#scam .big{font:bold 20px Arial;color:#000}#scam .tm{font:bold 28px "Courier New",monospace;color:#c00;background:#000;display:inline-block;padding:2px 10px;margin:4px}'+
+  '#scam .claim{display:block;margin:8px auto;background:#0c0;color:#fff;border:4px outset #6f6;font:bold 22px Arial;padding:10px 14px;cursor:pointer;animation:scp .6s ease-in-out infinite alternate}'+
+  '@keyframes scp{to{transform:scale(1.08)}}'+
+  '#scam .ad2{border:2px dashed #00f;background:#fff;margin-top:8px;padding:6px;font:13px Arial}#scam .ad2 b{color:#c00;font-size:15px}'+
+  '#scam .tiny{font:9px Arial;color:#555;margin-top:6px}'+
+  '@media (prefers-reduced-motion:reduce){#scam h2,#scam .claim{animation:none}}'+
+  '.shk{animation:shk .3s linear}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='scam';
+  d.innerHTML='<div class="box"><button type="button" class="x" id="scx">X</button>'+
+  '<h2>&#9733; CONGRATULATIONS!!! &#9733;</h2>'+
+  '<div class="big">You\'re the <span style="color:#e00">1,000,000th</span> visitor!</div>'+
+  '<div style="font-size:15px;margin:6px 0">You have been selected to receive a <b>FREE</b> Porcelain Place Platinum Gold Throne&reg; Card with <b>$1,000 CASH BONUS</b>!!!</div>'+
+  '<div>Offer expires in:</div><div class="tm" id="sct">04:59</div>'+
+  '<button type="button" class="claim" id="scc">CLICK HERE TO CLAIM NOW!!!</button>'+
+  '<div style="font-size:12px">Only <b>3</b> prizes left! No purchase necessary*</div>'+
+  '<div class="ad2"><b>Is your toilet running SLOW?</b><br>Local plumbers HATE this one weird trick!<br><span style="color:#00f;text-decoration:underline">Click here to flush your problems away</span></div>'+
+  '<div class="tiny">*Not valid in any location. Winner is not guaranteed to be you. By closing this window you forfeit nothing.</div></div>';
+  document.body.appendChild(d);
+  var s=299,t=document.getElementById('sct'),iv=setInterval(function(){s=s>0?s-1:299;var m=Math.floor(s/60),x=s%60;t.textContent=(m<10?'0':'')+m+':'+(x<10?'0':'')+x},1000);
+  function close(){clearInterval(iv);d.parentNode.removeChild(d)}
+  document.getElementById('scx').onclick=close;
+  document.getElementById('scc').onclick=function(){var b=d.firstChild;b.className='box shk';setTimeout(function(){b.className='box'},350)}}
+ function init(){var a=document.getElementsByClassName('ad'),i;for(i=0;i<a.length;i++){a[i].style.cursor='pointer';a[i].onclick=mk}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();

@@ -31,3 +31,6 @@ Annie (48213) = SWIRL73; Caitlyn (51907) = PASSTHEPAPER2 (each form accepts only
 
 ## Captcha wordle (captcha-a = Annie: TUSHY, captcha-b = Caitlyn: BIDET)
 Shared logic in wordle.js; the word is base64 in `<body data-w>`. 6 guesses, no dictionary (any 5 letters accepted), progress saved in localStorage. Win shows "Verification complete" and the code word. Combined, the friends' words spell the gift: TUSHY BIDET. Failing 6 times offers "Try again" (resets). Next: Phase 2 ("where") should start from the win screen.
+
+## Help page (help.html) and scam popup
+Nav "Help" -> help.html: 5 FAQ topics, 3 tiered hints each, each revealed instantly on click; unlocked hints persist in localStorage (`ppHelp`). Edit the `Q` array in help.html to change hints. Clicking any "Apply now! Porcelain Place Visa" ad (home pages, index) opens the scam popup (site.js); the claim button only shakes the box.

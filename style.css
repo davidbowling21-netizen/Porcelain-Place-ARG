@@ -57,3 +57,8 @@ button:disabled{color:#888;cursor:not-allowed}
 .k{flex:1;min-width:0;max-width:34px;padding:9px 0;font:bold 14px Arial,sans-serif;touch-action:manipulation}.k.w{max-width:56px;flex:1.7;font-size:11px}
 .k.c{background:#9acd32}.k.p{background:#fcd13a}.k.a{background:#999;color:#fff}
 .ok,.bad{margin:10px 12px;padding:10px;text-align:center;font-size:15px}.ok{border:2px solid #080;background:#efe}.bad{border:2px solid #c00;background:#fee}
+.faq{border:2px solid #00008b;margin:10px 0;font-family:Arial,sans-serif}
+.faq .qh{background:#fcd13a;font-weight:bold;font-size:17px;padding:6px 10px}
+.faq .qb{padding:8px 10px;font-size:15px}
+.hint{border-left:6px solid #9acd32;background:#f4ffe0;padding:6px 8px;margin:6px 0}
+.wait{border-left:6px solid #e8282b;background:#fff0f0;padding:6px 8px;margin:6px 0;font-weight:bold}
