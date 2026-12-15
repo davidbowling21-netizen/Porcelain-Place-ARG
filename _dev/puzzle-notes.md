@@ -28,3 +28,6 @@ Hovering/tapping "matched pair" on a product page pops up the other friend's ima
 
 ## Revision: unique Final Movement # per friend
 Annie (48213) = SWIRL73; Caitlyn (51907) = PASSTHEPAPER2 (each form accepts only its own). unsub.html shows the code for the friend identified by `?u=<item number>` in the email's unsubscribe / "Learn more" links (fallback: the home page remembered in localStorage). With neither, no code is shown. Codes are base64 in unsub.html; hashes in stage2 f4.
+
+## Captcha wordle (captcha-a = Annie: TUSHY, captcha-b = Caitlyn: BIDET)
+Shared logic in wordle.js; the word is base64 in `<body data-w>`. 6 guesses, no dictionary (any 5 letters accepted), progress saved in localStorage. Win shows "Verification complete" and the code word. Combined, the friends' words spell the gift: TUSHY BIDET. Failing 6 times offers "Try again" (resets). Next: Phase 2 ("where") should start from the win screen.
