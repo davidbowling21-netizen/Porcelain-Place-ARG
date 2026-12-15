@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porcelain Place - Stall Check-In</title><link rel="stylesheet" href="style.css"><script src="site.js"></script></head>
+<body><div id="wrap">
+<div class="top"><a href="#" class="back">home</a> | <a href="#">my Porcelain</a> | <a href="#">site map</a></div>
+<div class="logo"><span>Porce</span><span>lain</span> <span>Pl</span><span>ace</span><small>TM</small></div>
+<div class="tag">Thrones. People. Use.</div>
+<div class="nav"><a href="#" class="back">Browse</a><a href="#">Sell</a><a href="#">Services</a><a href="#">Search</a><a href="#">Help</a><a href="#">Community</a></div>
+<div class="bar bl" style="margin-top:12px">stall check-in</div>
+<p>Enter the <b>item number</b> from your listing email and we will assign you a stall.</p>
+<form onsubmit="return vget()"><input type="text" id="vi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"> <button type="submit">check in</button></form>
+<div id="vout" style="margin-top:12px;font:15px Arial,sans-serif"></div>
+<script>
+var PG={"833kwyjjmz":"item-48213.html","1c3mdpkelab":"item-51907.html"};
+function setBack(p){var a=document.getElementsByClassName("back"),i;for(i=0;i<a.length;i++)a[i].href=p}
+try{var s=localStorage.getItem("ppItem");if(s)setBack(s)}catch(e){}
+var VC={"833kwyjjmz":"U0lUVElOR1BSRVRUWTI=","1c3mdpkelab":"R09TU0lQRkxVU0g0Mw=="};
+function vget(){var n=norm(document.getElementById("vi").value),o=document.getElementById("vout"),c=VC[ph(n)];
+ if(PG[ph(n)])setBack(PG[ph(n)]);
+ o.innerHTML=c?'Your Potty Pass:<br><span class="code">'+atob(c)+'</span>':'<b style="color:#c00">Sorry, no vacant stall was found for that item number.</b>';return false}
+</script>
+<div class="foot"><a href="#">Announcements</a>|<a href="register.html">Register</a>|<a href="#">Store</a>|<a href="#">SafeHarbor</a>|<a href="#">Feedback Forum</a>|<a href="#">About Us</a>|<a href="#">Jobs</a></div>
+</div></body></html>

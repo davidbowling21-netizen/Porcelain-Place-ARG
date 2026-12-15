@@ -16,7 +16,12 @@ Contact seller form, 3 fields, Send unlocks when all verify, then goes to captch
 |---|---|---|
 | Item number (from email subject) | 48213 | 51907 |
 | Seller username (on own page) | cushy_cushions_77 | hush_hush_hal |
-| Cert # of MATCHING listing (cross-reference) | HUSH42 (shown on Caitlyn's page) | VELVET7 (shown on Annie's page) |
+| Cert # of MATCHING listing (cross-reference) | GOSSIPFLUSH43 (shown on Caitlyn's page) | SITTINGPRETTY2 (shown on Annie's page) |
 Codes and usernames are placeholders; swap for personal ones. Hashes via `_dev/hash.html`.
 
 Field 4 on both product pages: "Final Movement #" = SWIRL73 (pun: bowel movement and leaving the list). Shown on unsub.html, which both emails link to (unsubscribe + "Learn more"). Placeholder; change in unsub.html and rehash the f4 data-h on both stage2 pages.
+
+## Revision: verify flow (supersedes the table above)
+Product page form now has 3 fields: item number, matching buyer's Potty Pass # (the verification code), Final Movement # (seller username field and the cert # row were removed).
+Flow: product page note says buyers must verify each other -> they go `home` (index.html) -> "Verify my account" (verify.html, "Get my Potty Pass") -> enter their own item number -> get their own code (Annie 48213 -> SITTINGPRETTY2, Caitlyn 51907 -> GOSSIPFLUSH43, stored base64 in verify.html) -> share with each other -> each types the OTHER's code into the form.
+Hovering/tapping "matched pair" on a product page pops up the other friend's image. "Messages from unverified accounts are discarded." blinks.
