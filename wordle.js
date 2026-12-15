@@ -17,7 +17,7 @@ function render(){var t=g.getElementsByClassName('t'),i,j,s,w;st={};
    if(s){var o={a:0,p:1,c:2};if(st[w[j]]===undefined||o[s[j]]>o[st[w[j]]])st[w[j]]=s[j]}}}
  var ks=kb.getElementsByClassName('k'),n;for(n=0;n<ks.length;n++){var ch=ks[n].getAttribute('data-k');ks[n].className='k'+(ch=='>'||ch=='<'?' w':'')+(st[ch]?' '+st[ch]:'')}
  won=rows.length>0&&rows[rows.length-1]==W;lost=!won&&rows.length>=6;
- if(won){msg.innerHTML='<div class="ok"><b>Verification complete.</b><br>Thank you, human.<br><br>Your code word:<br><span class="code">'+W+'</span><br><br>'+(fresh&&NEXT?'This webpage will redirect in <b id="cd">12</b> seconds...':'<a href="'+NEXT+'">Continue to your order confirmation</a>')+'</div>';if(fresh&&NEXT&&!cd){var n=12;cd=setInterval(function(){n--;var e=document.getElementById('cd');if(e)e.textContent=n;if(n<=0){clearInterval(cd);location.href=NEXT}},1000)}}
+ if(won){msg.innerHTML='<div class="ok"><b>Verification complete.</b><br>Thank you, human.<br><br>Your code word:<br><span class="code">'+W+'</span><br><br>'+(fresh&&NEXT?'This webpage will redirect in <b id="cd">12</b> seconds...':'<a href="'+NEXT+'">Continue to your order confirmation</a>')+'</div>';if(fresh&&NEXT&&!cd){var n=12;cd=setInterval(function(){n--;var e=document.getElementById('cd');if(e)e.textContent=n;if(n<=0){clearInterval(cd);(window.ppGo?ppGo(NEXT):location.href=NEXT)}},1000)}}
  else if(lost){msg.innerHTML='<div class="bad"><b>Verification failed.</b> Please try again.<br><button type="button" id="retry">Try again</button></div>';document.getElementById('retry').onclick=function(){rows=[];cur='';save();render()}}
  else msg.innerHTML='';
  jitter()}
@@ -26,8 +26,9 @@ function press(k){if(won||lost)return;
  else if(k=='>'){if(cur.length<5){msg.innerHTML='<span style="color:#c00">Please enter all 5 characters.</span>';return}if(cur==W)fresh=true;rows.push(cur);cur='';save()}
  else if(cur.length<5)cur+=k;
  render()}
-document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
- if(k=='Enter'){press('>');e.preventDefault()}else if(k=='Backspace'){press('<');e.preventDefault()}else if(/^[a-zA-Z]$/.test(k))press(k.toUpperCase())});
+var kd=function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
+ if(k=='Enter'){press('>');e.preventDefault()}else if(k=='Backspace'){press('<');e.preventDefault()}else if(/^[a-zA-Z]$/.test(k))press(k.toUpperCase())};document.addEventListener('keydown',kd);
+window.ppUnload=function(){document.removeEventListener('keydown',kd);if(cd)clearInterval(cd)};
 document.getElementById('newimg').onclick=function(){jitter();return false};
 build();render();
 try{var s=localStorage.getItem('ppItem'),a=document.getElementsByClassName('back'),i;if(s)for(i=0;i<a.length;i++)a[i].href=s}catch(e){}

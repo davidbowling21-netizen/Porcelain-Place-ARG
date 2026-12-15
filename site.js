@@ -1,3 +1,24 @@
+/* Soft navigation: swap pages without a full reload so the background music keeps playing. Falls back to normal navigation on any problem. */
+window.ppInits=[];
+function ppGo(url,noPush){
+ var u;try{u=new URL(url,location.href)}catch(e){location.href=url;return}
+ if(u.origin!==location.origin||location.protocol==='file:'||!window.fetch){location.href=u.href;return}
+ fetch(u.href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  var d=new DOMParser().parseFromString(t,'text/html');
+  if(window.ppUnload){try{window.ppUnload()}catch(e){}window.ppUnload=null}
+  ppSwap(d);if(!noPush)history.pushState({},'',u.href);window.scrollTo(0,0)}).catch(function(){location.href=u.href})}
+function ppSwap(d){
+ var i,o=document.head.querySelectorAll('style[data-pj]');for(i=0;i<o.length;i++)o[i].parentNode.removeChild(o[i]);
+ var st=d.head.querySelectorAll('style');for(i=0;i<st.length;i++){var s=document.createElement('style');s.setAttribute('data-pj','1');s.textContent=st[i].textContent;document.head.appendChild(s)}
+ document.title=d.title;var b=document.body,at=b.attributes;while(at.length)b.removeAttribute(at[0].name);
+ for(i=0;i<d.body.attributes.length;i++)b.setAttribute(d.body.attributes[i].name,d.body.attributes[i].value);
+ b.innerHTML=d.body.innerHTML;
+ var ss=b.querySelectorAll('script');for(i=0;i<ss.length;i++){var n=document.createElement('script'),old=ss[i],src=old.getAttribute('src');
+  if(src&&/site\.js/.test(src)){old.parentNode.removeChild(old);continue}
+  if(src){n.src=src;n.async=false}else n.text=old.text;old.parentNode.replaceChild(n,old)}
+ window.ppInits.forEach(function(f){try{f()}catch(e){}})}
+window.addEventListener('popstate',function(){if(location.protocol!=='file:')ppGo(location.href,true)});
+
 function ph(s){var a=0xdeadbeef,b=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
 a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
 return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
@@ -7,7 +28,7 @@ function check(){
  if(!norm(v)){m.innerHTML='Please enter a search term.';return false}
  if((','+b.getAttribute('data-hash')+',').indexOf(','+ph(norm(v))+',')>-1){
   m.innerHTML='<b style="color:#080">Listing found! Relisting item... please wait.</b>';
-  setTimeout(function(){location.href=b.getAttribute('data-next')},1200);
+  setTimeout(function(){ppGo(b.getAttribute('data-next'))},1200);
  }else{m.innerHTML='No items found matching <b>'+v.replace(/</g,'&lt;')+'</b>. Check your spelling or try a more general term.'}
  return false}
 
@@ -23,14 +44,14 @@ function cfCheck(){
  document.getElementById('csend').disabled=!all}
 function cfSend(){if(document.getElementById('csend').disabled)return false;
  document.getElementById('cmsg').innerHTML='<b style="color:#080">Message sent! Redirecting to security check...</b>';
- setTimeout(function(){location.href=document.body.getAttribute('data-next')},1200);return false}
+ setTimeout(function(){ppGo(document.body.getAttribute('data-next'))},1200);return false}
 
 /* Remember what was typed in the search box (#ans) so it survives navigation. */
 (function(){
  function init(){var el=document.getElementById('ans');if(!el)return;var K='ppAns:'+location.pathname.split('/').pop();
   try{var v=localStorage.getItem(K);if(v)el.value=v}catch(e){}
   el.addEventListener('input',function(){try{localStorage.setItem(K,el.value)}catch(e){}})}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+ window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
 /* Easter egg: clicking the "Apply now! Porcelain Place Visa" ad opens a scammy popup that does nothing. */
 (function(){
@@ -66,7 +87,7 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
   document.getElementById('scx').onclick=close;
   document.getElementById('scc').onclick=function(){var b=d.firstChild;b.className='box shk';setTimeout(function(){b.className='box'},350)}}
  function init(){var a=document.getElementsByClassName('ad'),i;for(i=0;i<a.length;i++){a[i].style.cursor='pointer';a[i].onclick=mk}}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+ window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
 /* Mouse-click sound on every click/tap anywhere on the page. */
 (function(){
@@ -82,11 +103,11 @@ document.addEventListener('click',function(e){
  var a=e.target;while(a&&a.nodeName!=='A')a=a.parentNode;
  if(!a)return;var h=a.getAttribute('href');
  if(!h||h.charAt(0)==='#'||a.target==='_blank'||/^(mailto|tel|javascript):/i.test(h)||a.hasAttribute('download'))return;
- e.preventDefault();setTimeout(function(){location.href=a.href},220)},false);
+ if(a.origin!==location.origin||!/(\.html|\/)$/.test(a.pathname)||(a.pathname===location.pathname&&a.hash))return;e.preventDefault();ppGo(a.href)},false);
 
 /* Header sound toggle: looping background music (and click sound) on/off. Choice and playback position persist across pages. */
 (function(){
- var KEY='ppSnd',TK='ppMusicT',m=null,playing=false,armed=false;
+ var KEY='ppSnd',TK='ppMusicT',m=null,playing=false,armed=false,booted=false;
  function on(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
  function label(b){var o=on();b.title=o?'Sound on (click to mute)':'Sound off (click to turn on)';b.setAttribute('aria-label',b.title);b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" shape-rendering="crispEdges" style="vertical-align:middle"><path d="M2 8h5v8H2z" fill="#000"/><path d="M7 8l6-5v18l-6-5z" fill="#000"/><path d="M3 9h3v6H3z" fill="#888"/>'+(o?'<path d="M16 9h2v6h-2zM19 6h2v12h-2z" fill="#000"/>':'<path d="M3 2L22 21" stroke="#fff" stroke-width="5"/><path d="M3 2L22 21" stroke="#e00" stroke-width="3"/>')+'</svg>'}
  function make(){
@@ -109,6 +130,6 @@ document.addEventListener('click',function(e){
    if(on()){try{localStorage.setItem(KEY,'0')}catch(x){}if(m)m.pause();playing=false}
    else{try{localStorage.setItem(KEY,'1')}catch(x){}start()}
    label(b)});
-  start()}
+  if(!booted){booted=true;start()}}
  window.addEventListener('pagehide',save);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+ window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
