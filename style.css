@@ -93,3 +93,6 @@ button:disabled{cursor:not-allowed !important}
 .nw{display:inline-block;background:#ff0;color:#e00;font:bold 11px Arial;padding:0 4px;border:1px solid #e00;margin-left:6px;animation:bl 1s steps(1,end) infinite;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.nw{animation:none}}
 .oi{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}.oi img{width:200px;max-width:100%;height:auto;border:2px solid #000;align-self:flex-start}
+.pcard.rbow{border:6px solid transparent;background:linear-gradient(#eee,#eee) padding-box,linear-gradient(90deg,#f00,#ff8000,#ff0,#0c0,#0cf,#00f,#c0f,#f00) border-box;background-size:auto,300% 100%;animation:rb 4s linear infinite}
+@keyframes rb{to{background-position:0 0,300% 0}}
+@media (prefers-reduced-motion:reduce){.pcard.rbow{animation:none}}

@@ -24,7 +24,7 @@ var P=[
  {id:"4428",img:"img/p4.jpg",seed:17},
  {id:"4431",img:"img/p3.jpg",seed:37},
  {id:"4423",img:"img/p7.jpg",seed:29},
- {id:"4417",img:"img/p2.jpg",seed:23,real:true,ok:"Photo restored! LOCATION FOUND. Go here together."},
+ {id:"4417",img:"img/p2.jpg",seed:23,real:true,ok:"Photo restored! LOCATION FOUND"},
  {id:"4447",img:"img/p10.jpg",seed:53},
  {id:"4402",img:"img/p1.jpg",seed:11},
  {id:"4436",img:"img/p5.jpg",seed:31},
@@ -44,9 +44,9 @@ function card(p){
  for(i=0;i<12;i++){(function(i){var t=document.createElement("div");t.className="ptile";t.style.backgroundImage="url("+p.img+")";t.onclick=function(){tap(i)};b.appendChild(t);tiles.push(t)})(i)}
  function solved(){for(var k=0;k<12;k++)if(perm[k]!=k)return false;return true}
  function draw(){var k,t;for(k=0;k<12;k++){t=tiles[k];var v=perm[k];t.style.left=(k%3)*33.3333+"%";t.style.top=Math.floor(k/3)*25+"%";t.style.backgroundPosition=((v%3)*50)+"% "+(Math.floor(v/3)*33.3333)+"%";t.className="ptile"+(k==sel?" sel":"")}
-  if(solved()){b.className="pboard done";st.innerHTML='<b style="color:'+(p.real?'#080':'#555')+'">'+(p.ok||OK0)+'</b>'}else{b.className="pboard";st.textContent="Corrupted. Swap tiles to restore."}}
+  if(solved()){if(p.real)c.className="pcard rbow";b.className="pboard done";st.innerHTML='<b style="color:'+(p.real?'#080':'#555')+'">'+(p.ok||OK0)+'</b>'}else{b.className="pboard";st.textContent="Corrupted. Swap tiles to restore."}}
  function save(){try{localStorage.setItem(key,JSON.stringify(perm))}catch(e){}}
- function tap(k){if(solved())return;if(sel<0){sel=k}else{if(sel!=k){var t=perm[sel];perm[sel]=perm[k];perm[k]=t;save()}sel=-1}draw();if(p.real&&solved())solveAll()}
+ function tap(k){if(solved())return;if(sel<0){sel=k}else{if(sel!=k){var t=perm[sel];perm[sel]=perm[k];perm[k]=t;save()}sel=-1}draw();if(p.real&&solved()){mail();solveAll()}}
  c.solve=function(){perm=[0,1,2,3,4,5,6,7,8,9,10,11];sel=-1;save();draw()};
  c.isReal=!!p.real;c.isSolved=solved;
  draw();return c}
@@ -54,6 +54,7 @@ function open_(){document.getElementById("lock").style.display="none";document.g
  var w=document.getElementById("cards");w.innerHTML="";CARDS=[];P.forEach(function(p){var c=card(p);CARDS.push(c);w.appendChild(c)});
  var r=CARDS.filter(function(c){return c.isReal})[0];if(r&&r.isSolved())solveAll(true)}
 var CARDS=[];
+function mail(){try{if(localStorage.getItem("ppSnd")==="0")return;var a=new Audio("sounds/youve_got_mail.mp3");a.volume=0.8;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function solveAll(now){CARDS.forEach(function(c,i){if(c.isSolved())return;if(now)c.solve();else setTimeout(c.solve,300+i*250)})}
 function gcheck(){var v=document.getElementById("ans").value,m=document.getElementById("msg"),h=document.body.getAttribute("data-hash");
  if(!norm(v)){m.innerHTML="Please enter the item name.";return false}
