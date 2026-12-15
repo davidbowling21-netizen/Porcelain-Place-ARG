@@ -136,3 +136,24 @@ document.addEventListener('click',function(e){
   if(!booted){booted=true;start()}}
  window.addEventListener('pagehide',save);
  window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+
+/* Sticky note: once the confirmation page has been seen, the seller's note stays available from every other page. */
+(function(){
+ function css(){if(document.getElementById('pnstyle'))return;var s=document.createElement('style');s.id='pnstyle';
+  s.textContent='#pnote{position:fixed;right:0;top:38%;z-index:9000;font-family:"Comic Sans MS","Chalkboard SE",cursive}'+
+  '#pnote .tab{display:block;text-decoration:none;width:64px;padding:8px 4px 10px;background:#fff59d;color:#000;border:1px solid #d4c200;border-right:0;box-shadow:-3px 3px 0 rgba(0,0,0,.3);font-size:12px;line-height:1.15;text-align:center;cursor:pointer;transform:rotate(-3deg);transform-origin:right center}'+
+  '#pnote .pin{display:block;width:12px;height:12px;border-radius:50%;background:#e8282b;border:1px solid #900;margin:0 auto 3px;box-shadow:1px 1px 0 rgba(0,0,0,.4)}'+
+  '#pnote .pad{display:none;width:270px;max-width:86vw;background:#fff59d;border:1px solid #d4c200;box-shadow:-4px 4px 0 rgba(0,0,0,.3);padding:12px 12px 10px;font-size:15px;line-height:1.35;color:#000;transform:rotate(1deg)}'+
+  '#pnote.open .pad{display:block}#pnote.open .tab{display:none}'+
+  '#pnote .cl{float:right;background:none;border:0;font:bold 16px Arial;cursor:pointer;padding:0 4px}';
+  document.head.appendChild(s)}
+ function init(){
+  var old=document.getElementById('pnote');if(old)old.parentNode.removeChild(old);
+  var n=null;try{n=localStorage.getItem('ppNote')}catch(e){}
+  if(!n||/confirm-[ab]\.html$/.test(location.pathname))return;
+  css();var d=document.createElement('div');d.id='pnote';
+  d.innerHTML='<a href="#" class="tab" title="Open the seller\'s note"><span class="pin"></span>Seller\'s note</a><div class="pad"><button type="button" class="cl" title="Close">X</button>'+n+'</div>';
+  document.body.appendChild(d);
+  d.querySelector('.tab').onclick=function(e){e.preventDefault();d.className='open'};
+  d.querySelector('.cl').onclick=function(){d.className=''}}
+ window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
