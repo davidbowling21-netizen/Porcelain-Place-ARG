@@ -42,7 +42,7 @@ The photo, subject, and P.S. all nudge toward it. Keep each line on its own line
 ## Email 2: Friend B → `item-51907.html` (The Gossip)
 
 **From:** Porcelain Place Deals
-**Subject:** Tell Him Everything: Girls Offer Secrets, Sometimes In Passing
+**Subject:** Tell Him Everything: Girls Offer Secrets, Sometimes In Passing (Item #51907)
 
 > Hi [NAME]! Somebody is selling something you've been asking about!
 >

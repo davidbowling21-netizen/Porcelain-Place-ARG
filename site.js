@@ -10,3 +10,17 @@ function check(){
   setTimeout(function(){location.href=b.getAttribute('data-next')},1200);
  }else{m.innerHTML='No items found matching <b>'+v.replace(/</g,'&lt;')+'</b>. Check your spelling or try a more general term.'}
  return false}
+
+/* Contact-seller form: each .cf input has data-h (accepted hashes). Send unlocks when all match. */
+function openContact(){var f=document.getElementById('cform');f.style.display='block';document.getElementById('copen').style.display='none';f.scrollIntoView&&f.scrollIntoView(false)}
+function cfCheck(){
+ var f=document.getElementsByClassName('cf'),all=true,i,el,n,ok,s;
+ for(i=0;i<f.length;i++){el=f[i];n=norm(el.value);
+  ok=n&&(','+el.getAttribute('data-h')+',').indexOf(','+ph(n)+',')>-1;
+  s=document.getElementById(el.id+'s');
+  s.innerHTML=!n?'':ok?'<span style="color:#080">&#10003; verified</span>':'<span style="color:#c00">not verified</span>';
+  if(!ok)all=false}
+ document.getElementById('csend').disabled=!all}
+function cfSend(){if(document.getElementById('csend').disabled)return false;
+ document.getElementById('cmsg').innerHTML='<b style="color:#080">Message sent! Redirecting to security check...</b>';
+ setTimeout(function(){location.href=document.body.getAttribute('data-next')},1200);return false}

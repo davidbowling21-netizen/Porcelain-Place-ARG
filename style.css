@@ -23,3 +23,12 @@ button{font:bold 16px Arial,sans-serif;padding:5px 14px;background:#ddd;border:2
 .ad b{background:#e8282b;color:#fff;padding:2px 8px}
 .foot{text-align:center;font-size:13px;margin-top:24px}.foot a{margin:0 6px}
 .r p{font-size:15px;margin:6px 0}
+.item{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+.item img{width:280px;max-width:100%;height:auto;border:2px solid #000}
+.specs{border-collapse:collapse;font-size:15px}.specs td{border:1px solid #999;padding:4px 8px}.specs td:first-child{background:#eee;font-weight:bold}
+.seller{border:2px solid #00008b;padding:8px;font:14px Arial,sans-serif;margin:10px 0}
+.cbtn{font-size:18px;background:#e8282b;color:#fff;border:2px outset #f66}
+#cform{display:none;border:3px solid #00008b;padding:12px;margin-top:12px;font-family:Arial,sans-serif}
+#cform label{display:block;font-weight:bold;margin-top:10px}#cform small{display:block;color:#555;font-weight:normal}
+#cform input[type=text]{width:90%;max-width:340px}
+button:disabled{color:#888;cursor:not-allowed}
