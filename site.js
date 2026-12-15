@@ -67,3 +67,19 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
   document.getElementById('scc').onclick=function(){var b=d.firstChild;b.className='box shk';setTimeout(function(){b.className='box'},350)}}
  function init(){var a=document.getElementsByClassName('ad'),i;for(i=0;i<a.length;i++){a[i].style.cursor='pointer';a[i].onclick=mk}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+
+/* Mouse-click sound on every click/tap anywhere on the page. */
+(function(){
+ var SRC='sounds/mouse-click.mp3',base=null;
+ try{base=new Audio(SRC);base.preload='auto'}catch(e){return}
+ document.addEventListener('click',function(){
+  try{var a=base.cloneNode();a.volume=0.6;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+ },true)})();
+
+/* Let the click sound finish before following a link (otherwise navigation cuts it off, esp. on phones). */
+document.addEventListener('click',function(e){
+ if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target;while(a&&a.nodeName!=='A')a=a.parentNode;
+ if(!a)return;var h=a.getAttribute('href');
+ if(!h||h.charAt(0)==='#'||a.target==='_blank'||/^(mailto|tel|javascript):/i.test(h)||a.hasAttribute('download'))return;
+ e.preventDefault();setTimeout(function(){location.href=a.href},220)},false);
