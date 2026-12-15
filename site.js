@@ -6,7 +6,7 @@ function ppGo(url,noPush){
  fetch(u.href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
   var d=new DOMParser().parseFromString(t,'text/html');
   if(window.ppUnload){try{window.ppUnload()}catch(e){}window.ppUnload=null}
-  ppSwap(d);if(!noPush)history.pushState({},'',u.href);window.scrollTo(0,0)}).catch(function(){location.href=u.href})}
+  if(!noPush)history.pushState({},'',u.href);ppSwap(d);window.scrollTo(0,0)}).catch(function(){location.href=u.href})}
 function ppSwap(d){
  var i,o=document.head.querySelectorAll('style[data-pj]');for(i=0;i<o.length;i++)o[i].parentNode.removeChild(o[i]);
  var st=d.head.querySelectorAll('style');for(i=0;i<st.length;i++){var s=document.createElement('style');s.setAttribute('data-pj','1');s.textContent=st[i].textContent;document.head.appendChild(s)}
@@ -33,7 +33,7 @@ function check(){
  return false}
 
 /* Contact-seller form: each .cf input has data-h (accepted hashes). Send unlocks when all match. */
-function openContact(){var f=document.getElementById('cform');f.style.display='block';document.getElementById('copen').style.display='none';f.scrollIntoView&&f.scrollIntoView(false)}
+function openContact(q){var f=document.getElementById('cform');if(!f)return;f.style.display='block';document.getElementById('copen').style.display='none';if(!q&&f.scrollIntoView)f.scrollIntoView(false)}
 function cfCheck(){
  var f=document.getElementsByClassName('cf'),all=true,i,el,n,ok,s;
  for(i=0;i<f.length;i++){el=f[i];n=norm(el.value);
@@ -46,11 +46,14 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
  document.getElementById('cmsg').innerHTML='<b style="color:#080">Message sent! Redirecting to security check...</b>';
  setTimeout(function(){ppGo(document.body.getAttribute('data-next'))},1200);return false}
 
-/* Remember what was typed in the search box (#ans) so it survives navigation. */
+/* Remember what was typed in any text box (search boxes, contact form, item number) so it survives navigation. */
 (function(){
- function init(){var el=document.getElementById('ans');if(!el)return;var K='ppAns:'+location.pathname.split('/').pop();
-  try{var v=localStorage.getItem(K);if(v)el.value=v}catch(e){}
-  el.addEventListener('input',function(){try{localStorage.setItem(K,el.value)}catch(e){}})}
+ function init(){
+  var page=location.pathname.split('/').pop(),els=document.querySelectorAll('input[type=text]'),any=false;
+  [].forEach.call(els,function(el){if(!el.id)return;var K='ppIn:'+page+':'+el.id;
+   try{var v=localStorage.getItem(K);if(v){el.value=v;if(/(^| )cf( |$)/.test(el.className))any=true}}catch(e){}
+   el.addEventListener('input',function(){try{localStorage.setItem(K,el.value)}catch(e){}})});
+  if(any&&window.openContact){openContact(true);cfCheck()}}
  window.ppInits.push(init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
 /* Easter egg: clicking the "Apply now! Porcelain Place Visa" ad opens a scammy popup that does nothing. */

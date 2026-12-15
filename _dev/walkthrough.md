@@ -79,7 +79,7 @@ Solving #4417 shows "Photo restored! LOCATION FOUND", a rainbow border, plays "Y
 - Send yourself a test first and open it on iPhone and Mac Mail.
 
 ## Resetting for a clean test
-Browser state lives in localStorage: `ppItem`, `ppAns:<page>`, `ppW<WORD>` (wordle guesses), `ppHelp`, `ppGal` (Gallery unlocked), `ppP<id>` (tile boards), `ppSnd`, `ppMusicT`. Reset everything with `localStorage.clear()` in the dev console, or use a private window.
+Browser state lives in localStorage: `ppItem`, `ppIn:<page>:<field id>` (typed text in every text box), `ppW<WORD>` (wordle guesses), `ppHelp`, `ppGal` (Gallery unlocked), `ppP<id>` (tile boards), `ppSnd`, `ppMusicT`. Reset everything with `localStorage.clear()` in the dev console, or use a private window.
 
 ## Changing things
 - New answer: make a hash with `_dev/hash.html`, replace `data-hash` / `data-h` in the page. Potty Passes and Final Movement codes in `verify.html` / `unsub.html` are base64 (use `btoa("CODE")`), and their hashes sit in the other friend's `stage2` form (`data-h`).
