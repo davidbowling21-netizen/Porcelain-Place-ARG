@@ -29,7 +29,7 @@ Teamwork steps: (1) swap Potty Passes, (2) combine the two wordle words to unloc
 | 2b | `unsub.html?u=48213` (email footer: "...had your **Final Movement**... unsubscribe") | Reads the code on the page | **SWIRL73** |
 | 3 | `captcha-a.html` | Wordle, 6 tries, any 5 letters accepted | **TUSHY** |
 | 4 | `confirm-a.html` | Reads the seller's note | "no windows at all, and no tub" -> candidates: half bath, laundry room, pantry, sofa room |
-| 5 | `gallery.html` | Lock phrase (needs Caitlyn's word) | `tushy bidet` or `bidet tushy` |
+| 5 | `gallery.html` | Lock: "combined confirmation code" (needs Caitlyn's word) | `tushy bidet` or `bidet tushy` |
 
 ## Caitlyn
 | Step | Page | What she does | Answer |

@@ -8,7 +8,7 @@
 <div class="nav"><a href="#" class="back">Browse</a><a href="#">Sell</a><a href="#">Services</a><a href="#">Search</a><a href="help.html">Help</a><a href="#">Community</a></div>
 <div id="lock" class="glock"><div class="bar bl">gallery &mdash; members only</div>
 <p><b>Access to gallery is restricted to verified buyers</b></p>
-<p>Please enter the full name of the item your pair is buying.</p>
+<p>Please enter your pair's combined confirmation code.</p>
 <form onsubmit="return gcheck()"><input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"> <button type="submit">enter</button></form>
 <div id="msg"></div></div>
 <div id="gal" style="display:none"><div class="bar g" style="margin-top:12px">gallery</div>
@@ -57,9 +57,9 @@ var CARDS=[];
 function mail(){try{if(localStorage.getItem("ppSnd")==="0")return;var a=new Audio("sounds/youve_got_mail.mp3");a.volume=0.8;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function solveAll(now){CARDS.forEach(function(c,i){if(c.isSolved())return;if(now)c.solve();else setTimeout(c.solve,300+i*250)})}
 function gcheck(){var v=document.getElementById("ans").value,m=document.getElementById("msg"),h=document.body.getAttribute("data-hash");
- if(!norm(v)){m.innerHTML="Please enter the item name.";return false}
+ if(!norm(v)){m.innerHTML="Please enter your confirmation code.";return false}
  if((","+h+",").indexOf(","+ph(norm(v))+",")>-1){try{localStorage.setItem("ppGal","1")}catch(e){}m.innerHTML='<b style="color:#080">Access granted.</b>';setTimeout(open_,800)}
- else m.innerHTML='<b style="color:#c00">Access denied. That is not the name of an item in your pair.</b>';return false}
+ else m.innerHTML='<b style="color:#c00">Access denied. That is not your pair's combined confirmation code.</b>';return false}
 try{if(localStorage.getItem("ppGal"))open_()}catch(e){}
 try{var s=localStorage.getItem("ppItem"),a=document.getElementsByClassName("back"),i2;if(s)for(i2=0;i2<a.length;i2++)a[i2].href=s}catch(e){}
 </script></body></html>
