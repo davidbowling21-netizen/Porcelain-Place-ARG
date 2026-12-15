@@ -73,7 +73,7 @@ function cfSend(){if(document.getElementById('csend').disabled)return false;
  var SRC='sounds/mouse-click.mp3',base=null;
  try{base=new Audio(SRC);base.preload='auto'}catch(e){return}
  document.addEventListener('click',function(){
-  try{var a=base.cloneNode();a.volume=0.6;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  try{if(localStorage.getItem('ppSnd')==='0')return;var a=base.cloneNode();a.volume=0.6;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
  },true)})();
 
 /* Let the click sound finish before following a link (otherwise navigation cuts it off, esp. on phones). */
@@ -83,3 +83,32 @@ document.addEventListener('click',function(e){
  if(!a)return;var h=a.getAttribute('href');
  if(!h||h.charAt(0)==='#'||a.target==='_blank'||/^(mailto|tel|javascript):/i.test(h)||a.hasAttribute('download'))return;
  e.preventDefault();setTimeout(function(){location.href=a.href},220)},false);
+
+/* Header sound toggle: looping background music (and click sound) on/off. Choice and playback position persist across pages. */
+(function(){
+ var KEY='ppSnd',TK='ppMusicT',m=null,playing=false,armed=false;
+ function on(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
+ function label(b){b.textContent='Sound: '+(on()?'ON':'OFF')}
+ function make(){
+  if(m)return;m=new Audio('sounds/bg-music.mp3');m.loop=true;m.volume=0.25;m.preload='auto';
+  m.addEventListener('loadedmetadata',function(){try{var t=parseFloat(localStorage.getItem(TK)||'0');if(t>0&&t<m.duration-1)m.currentTime=t}catch(e){}});
+  setInterval(save,1500)}
+ function save(){try{if(m&&!m.paused)localStorage.setItem(TK,String(m.currentTime))}catch(e){}}
+ function start(){if(!on())return;make();var p=m.play();playing=true;
+  if(p&&p.catch)p.catch(function(){playing=false;arm()})}
+ function arm(){if(armed)return;armed=true;
+  var go=function(){if(!on()){return}make();var p=m.play();if(p&&p.then)p.then(function(){playing=true;un()},function(){});else{playing=true;un()}};
+  function un(){armed=false;['click','touchend','keydown'].forEach(function(t){document.removeEventListener(t,go,true)})}
+  ['click','touchend','keydown'].forEach(function(t){document.addEventListener(t,go,true)})}
+ function init(){
+  var top=document.querySelector('.top');
+  if(!top){var w=document.getElementById('wrap')||document.body;top=document.createElement('div');top.className='top';w.insertBefore(top,w.firstChild)}
+  var b=document.createElement('a');b.href='#';b.id='snd';b.style.fontWeight='bold';label(b);
+  top.appendChild(document.createTextNode(' | '));top.appendChild(b);
+  b.addEventListener('click',function(e){e.preventDefault();
+   if(on()){try{localStorage.setItem(KEY,'0')}catch(x){}if(m)m.pause();playing=false}
+   else{try{localStorage.setItem(KEY,'1')}catch(x){}start()}
+   label(b)});
+  start()}
+ window.addEventListener('pagehide',save);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
