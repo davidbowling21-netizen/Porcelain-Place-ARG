@@ -88,7 +88,7 @@ document.addEventListener('click',function(e){
 (function(){
  var KEY='ppSnd',TK='ppMusicT',m=null,playing=false,armed=false;
  function on(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
- function label(b){b.textContent='Sound: '+(on()?'ON':'OFF')}
+ function label(b){var o=on();b.title=o?'Sound on (click to mute)':'Sound off (click to turn on)';b.setAttribute('aria-label',b.title);b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" shape-rendering="crispEdges" style="vertical-align:middle"><path d="M2 8h5v8H2z" fill="#000"/><path d="M7 8l6-5v18l-6-5z" fill="#000"/><path d="M3 9h3v6H3z" fill="#888"/>'+(o?'<path d="M16 9h2v6h-2zM19 6h2v12h-2z" fill="#000"/>':'<path d="M3 2L22 21" stroke="#fff" stroke-width="5"/><path d="M3 2L22 21" stroke="#e00" stroke-width="3"/>')+'</svg>'}
  function make(){
   if(m)return;m=new Audio('sounds/bg-music.mp3');m.loop=true;m.volume=0.25;m.preload='auto';
   m.addEventListener('loadedmetadata',function(){try{var t=parseFloat(localStorage.getItem(TK)||'0');if(t>0&&t<m.duration-1)m.currentTime=t}catch(e){}});
@@ -103,7 +103,7 @@ document.addEventListener('click',function(e){
  function init(){
   var top=document.querySelector('.top');
   if(!top){var w=document.getElementById('wrap')||document.body;top=document.createElement('div');top.className='top';w.insertBefore(top,w.firstChild)}
-  var b=document.createElement('a');b.href='#';b.id='snd';b.style.fontWeight='bold';label(b);
+  var b=document.createElement('a');b.href='#';b.id='snd';b.style.cssText='display:inline-block;vertical-align:middle;line-height:0';label(b);
   top.appendChild(document.createTextNode(' | '));top.appendChild(b);
   b.addEventListener('click',function(e){e.preventDefault();
    if(on()){try{localStorage.setItem(KEY,'0')}catch(x){}if(m)m.pause();playing=false}
