@@ -70,9 +70,6 @@ input[type=text]{cursor:text !important}
 button:disabled{cursor:not-allowed !important}
 .glock{max-width:420px;margin:16px auto;border:3px outset #ccc;background:#eee;font-family:Arial,sans-serif;padding:0 0 12px;text-align:center}
 .glock .bar{margin:0 0 10px}.glock p{margin:8px 14px;font-size:15px}
-.gthumbs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.gthumb{border:2px outset #ccc;background:#eee;padding:4px;width:108px;text-align:center;font:12px Arial,sans-serif}
-.gthumb img{width:100px;height:100px;image-rendering:pixelated;display:block;border:1px solid #000}
 .pcards{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
 .pcard{flex:1 1 280px;max-width:320px;border:2px outset #ccc;background:#eee;padding:8px;font-family:Arial,sans-serif}
 .pcard h3{margin:0 0 4px;font-size:16px}.pcard .st{font-size:13px;min-height:34px;margin-top:6px}
