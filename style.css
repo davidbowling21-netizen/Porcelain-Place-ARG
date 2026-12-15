@@ -1,0 +1,25 @@
+body{margin:0;background:#fff;font-family:"Times New Roman",Times,serif;color:#000;font-size:16px}
+#wrap{max-width:1000px;margin:0 auto;padding:12px}
+a{color:#0000cc}
+.top{text-align:right;font-size:14px}
+.logo{font:bold 52px Arial,Helvetica,sans-serif;letter-spacing:-2px;line-height:1}
+.logo span:nth-child(1){color:#e53238}.logo span:nth-child(2){color:#0064d2}.logo span:nth-child(3){color:#f5af02}.logo span:nth-child(4){color:#86b817}
+.logo small{font-size:12px;color:#000;letter-spacing:0;vertical-align:top}
+.tag{font:bold 15px Arial,sans-serif;margin:4px 0}
+.nav a{display:inline-block;border:2px solid #000;padding:6px 14px;margin:2px 1px;font:bold 17px Arial,sans-serif;color:#000;text-decoration:none;background:#fff}
+.cols{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.l{flex:0 0 250px}.c{flex:1 1 380px}.r{flex:0 0 210px}
+.bar{font:bold 20px Arial,sans-serif;padding:6px 10px;margin-bottom:6px}
+.y{background:#fcd13a}.g{background:#9acd32}.p{background:#6a1b9a;color:#fff;font-size:14px;padding:4px 8px}.rd{background:#e8282b;color:#fff}.cy{background:#4fe3f0}.bl{background:#00008b;color:#fff}
+.l a{display:block;font-size:19px;font-weight:bold;margin-top:7px}.l small{font-weight:normal;color:#444;font-size:12px}
+.new{background:#ff0;font:bold 10px Arial;padding:0 3px;color:#c00}
+.gone{border:3px dashed #e8282b;padding:14px;margin:10px 0;text-align:center}
+.gone h1{font:bold 26px Arial,sans-serif;color:#e8282b;margin:0 0 6px}
+.ask{font:bold 20px Arial,sans-serif;margin:14px 0 6px}
+input[type=text]{font-size:16px;padding:5px;width:70%;max-width:300px;border:2px inset #888}
+button{font:bold 16px Arial,sans-serif;padding:5px 14px;background:#ddd;border:2px outset #fff;cursor:pointer}
+#msg{margin-top:10px;font:15px Arial,sans-serif;min-height:20px}
+.ad{border:3px solid #e8282b;padding:8px;font:bold 22px Arial,sans-serif;margin-top:14px;text-align:center}
+.ad b{background:#e8282b;color:#fff;padding:2px 8px}
+.foot{text-align:center;font-size:13px;margin-top:24px}.foot a{margin:0 6px}
+.r p{font-size:15px;margin:6px 0}
