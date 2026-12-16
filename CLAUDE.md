@@ -24,6 +24,7 @@ The complete flow and every answer are in `_dev/walkthrough.md`. Read that first
 
 ## Conventions
 - Each page loads `site.js`; links between same-origin .html pages use soft navigation (fetch + swap) so music keeps playing. Page scripts must be safe to re-run and should register cleanup via `window.ppUnload` if they add document listeners. Page init that must re-run after a swap goes in `window.ppInits`.
+- Pages that belong to one friend carry `<body data-item="48213">` (or 51907). `ppId()`/`ppHome()` in site.js tell any other page who is browsing (per tab via sessionStorage, last id as fallback). Do not store per-friend state in a single shared localStorage key; key it by item number.
 - Keep `_dev/walkthrough.md` updated whenever a puzzle, answer or file changes.
 
 ## Status

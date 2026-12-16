@@ -20,5 +20,5 @@ var i=0,a=document.getElementById("art");
 function go(){a.textContent=F[i];i=(i+1)%F.length}
 go();setInterval(go,700);
 </script><script>var FM={"833kwyjjmz":"U1dJUkw3Mw==","1c3mdpkelab":"UEFTU1RIRVBBUEVSMg=="};
-(function(){var u=(location.search.match(/[?&]u=([^&]*)/)||[])[1]||'';if(!u){try{u=(localStorage.getItem('ppItem')||'').replace(/\D/g,'')}catch(e){}}
-var c=FM[ph(norm(u))];if(c){document.getElementById('fm').textContent=atob(c);document.getElementById('fmbox').style.display='inline-block'}})();</script></body></html>
+(function(){var u=(location.search.match(/[?&]u=([^&]*)/)||[])[1]||'';if(!u){try{u=ppId()}catch(e){}}
+var c=FM[ph(norm(u))];if(c){try{sessionStorage.setItem('ppId',norm(u));localStorage.setItem('ppLastId',norm(u))}catch(e){}document.getElementById('fm').textContent=atob(c);document.getElementById('fmbox').style.display='inline-block'}})();</script></body></html>

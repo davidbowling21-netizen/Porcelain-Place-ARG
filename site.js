@@ -1,5 +1,9 @@
 /* Soft navigation: swap pages without a full reload so the background music keeps playing. Falls back to normal navigation on any problem. */
-window.ppInits=[];
+/* Who is this? Pages for one friend carry <body data-item="NNNNN">. The id is remembered per tab (sessionStorage) so two people testing in one browser don't mix, with the last id as a fallback. */
+function ppSetId(){var v=document.body&&document.body.getAttribute('data-item');if(!v)return;try{sessionStorage.setItem('ppId',v)}catch(e){}try{localStorage.setItem('ppLastId',v)}catch(e){}}
+function ppId(){var s='';try{s=sessionStorage.getItem('ppId')||''}catch(e){}if(!s){try{s=localStorage.getItem('ppLastId')||''}catch(e){}}return s}
+function ppHome(){var i=ppId();return i?'home-'+i+'.html':''}
+window.ppInits=[ppSetId];
 function ppGo(url,noPush){
  var u;try{u=new URL(url,location.href)}catch(e){location.href=url;return}
  if(u.origin!==location.origin||location.protocol==='file:'||!window.fetch){location.href=u.href;return}
@@ -12,7 +16,7 @@ function ppSwap(d){
  var st=d.head.querySelectorAll('style');for(i=0;i<st.length;i++){var s=document.createElement('style');s.setAttribute('data-pj','1');s.textContent=st[i].textContent;document.head.appendChild(s)}
  document.title=d.title;var b=document.body,at=b.attributes;while(at.length)b.removeAttribute(at[0].name);
  for(i=0;i<d.body.attributes.length;i++)b.setAttribute(d.body.attributes[i].name,d.body.attributes[i].value);
- b.innerHTML=d.body.innerHTML;
+ ppSetId();b.innerHTML=d.body.innerHTML;
  var ss=b.querySelectorAll('script');for(i=0;i<ss.length;i++){var n=document.createElement('script'),old=ss[i],src=old.getAttribute('src');
   if(src&&/site\.js/.test(src)){old.parentNode.removeChild(old);continue}
   if(src){n.src=src;n.async=false}else n.text=old.text;old.parentNode.replaceChild(n,old)}
@@ -149,7 +153,7 @@ document.addEventListener('click',function(e){
   document.head.appendChild(s)}
  function init(){
   var old=document.getElementById('pnote');if(old)old.parentNode.removeChild(old);
-  var n=null;try{n=localStorage.getItem('ppNote')}catch(e){}
+  var n=null;try{n=localStorage.getItem('ppNote:'+ppId())}catch(e){}
   if(!n||/confirm-[ab]\.html$/.test(location.pathname))return;
   css();var d=document.createElement('div');d.id='pnote';
   d.innerHTML='<a href="#" class="tab" title="Open the seller\'s note"><span class="pin"></span>Seller\'s note</a><div class="pad"><button type="button" class="cl" title="Close">X</button>'+n+'</div>';

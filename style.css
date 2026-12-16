@@ -93,3 +93,9 @@ button:disabled{cursor:not-allowed !important}
 .pcard.rbow{border:6px solid transparent;background:linear-gradient(#eee,#eee) padding-box,linear-gradient(90deg,#f00,#ff8000,#ff0,#0c0,#0cf,#00f,#c0f,#f00) border-box;background-size:auto,300% 100%;animation:rb 4s linear infinite}
 @keyframes rb{to{background-position:0 0,300% 0}}
 @media (prefers-reduced-motion:reduce){.pcard.rbow{animation:none}}
+
+/* Apply-now ad warps in and out to draw attention to the easter egg */
+.ad b{display:inline-block;animation:adwarp .8s ease-in-out infinite alternate;transform-origin:center}
+.ad:hover b{animation-play-state:paused}
+@keyframes adwarp{from{transform:scale(1.1,.92)}to{transform:scale(.93,1.1)}}
+@media (prefers-reduced-motion:reduce){.ad b{animation:none}}

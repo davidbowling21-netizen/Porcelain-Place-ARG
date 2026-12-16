@@ -31,5 +31,5 @@ var kd=function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
 window.ppUnload=function(){document.removeEventListener('keydown',kd);if(cd)clearInterval(cd)};
 document.getElementById('newimg').onclick=function(){jitter();return false};
 build();render();
-try{var s=localStorage.getItem('ppItem'),a=document.getElementsByClassName('back'),i;if(s)for(i=0;i<a.length;i++)a[i].href=s}catch(e){}
+try{var s=ppHome(),a=document.getElementsByClassName('back'),i;if(s)for(i=0;i<a.length;i++)a[i].href=s}catch(e){}
 })();

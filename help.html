@@ -51,5 +51,5 @@ Q.forEach(function(q,qi){
   if(n<3){var btn=document.createElement("button");btn.type="button";btn.textContent=n?"Request a stronger hint":"Request a hint";
    btn.onclick=function(){U[qi]=n+1;save();draw()};b.appendChild(btn)}}
  draw()});
-try{var s=localStorage.getItem("ppItem"),a=document.getElementsByClassName("back"),i;if(s)for(i=0;i<a.length;i++)a[i].href=s}catch(e){}
+try{var s=ppHome(),a=document.getElementsByClassName("back"),i;if(s)for(i=0;i<a.length;i++)a[i].href=s}catch(e){}
 </script></body></html>
