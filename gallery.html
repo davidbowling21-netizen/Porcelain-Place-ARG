@@ -59,7 +59,7 @@ function solveAll(now){CARDS.forEach(function(c,i){if(c.isSolved())return;if(now
 function gcheck(){var v=document.getElementById("ans").value,m=document.getElementById("msg"),h=document.body.getAttribute("data-hash");
  if(!norm(v)){m.innerHTML="Please enter your confirmation code.";return false}
  if((","+h+",").indexOf(","+ph(norm(v))+",")>-1){try{localStorage.setItem("ppGal","1")}catch(e){}m.innerHTML='<b style="color:#080">Access granted.</b>';setTimeout(open_,800)}
- else m.innerHTML='<b style="color:#c00">Access denied. That is not your pair's combined confirmation code.</b>';return false}
+ else m.innerHTML='<b style="color:#c00">Access denied. That is not your pair\'s combined confirmation code.</b>';return false}
 try{if(localStorage.getItem("ppGal"))open_()}catch(e){}
 try{var s=ppHome(),a=document.getElementsByClassName("back"),i2;if(s)for(i2=0;i2<a.length;i2++)a[i2].href=s}catch(e){}
 </script></body></html>

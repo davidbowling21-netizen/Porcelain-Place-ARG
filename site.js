@@ -1,8 +1,9 @@
 /* Soft navigation: swap pages without a full reload so the background music keeps playing. Falls back to normal navigation on any problem. */
 /* Who is this? Pages for one friend carry <body data-item="NNNNN">. The id is remembered per tab (sessionStorage) so two people testing in one browser don't mix, with the last id as a fallback. */
 function ppSetId(){var v=document.body&&document.body.getAttribute('data-item');if(!v)return;try{sessionStorage.setItem('ppId',v)}catch(e){}try{localStorage.setItem('ppLastId',v)}catch(e){}}
-function ppId(){var s='';try{s=sessionStorage.getItem('ppId')||''}catch(e){}if(!s){try{s=localStorage.getItem('ppLastId')||''}catch(e){}}return s}
-function ppHome(){var i=ppId();return i?'home-'+i+'.html':''}
+function ppId(){var s='',k,m;try{s=sessionStorage.getItem('ppId')||''}catch(e){}if(!s){try{s=localStorage.getItem('ppLastId')||''}catch(e){}}
+ if(!s){try{for(k in localStorage){m=/(?:home-|ppNote:|stage2-.?:|ppIn:home-)(\d{5})/.exec(k);if(m){s=m[1];break}}if(!s){m=/(\d{5})/.exec(localStorage.getItem('ppItem')||'');if(m)s=m[1]}}catch(e){}}return s}
+function ppHome(){var i=ppId();return i?'home-'+i+'.html':'index.html'}
 window.ppInits=[ppSetId];
 function ppGo(url,noPush){
  var u;try{u=new URL(url,location.href)}catch(e){location.href=url;return}
